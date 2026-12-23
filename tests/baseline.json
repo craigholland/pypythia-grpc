@@ -1,0 +1,19 @@
+{
+  "commit": "9c1d88cc7c3209c7849576604a70137c676642ea",
+  "resources": {
+    "contracts/fixtures/health-mixed.json": "28e31fc87869bddc07e7d430cb7408e8cf2a9b5d94a2eb7464a500a09bce893a",
+    "contracts/fixtures/runtime-events.json": "93f69f6c634becf3ea6cbe0be63af5602626698870c68ed60a56b6baf63f9dfb",
+    "contracts/proto/pythia_api/v1/launch.proto": "a92dacdbea7f141a2cc9679d2b5cc75814b00fb56d86fe2daaac681d18f6a59a",
+    "contracts/proto/pythia_api/v1/platform.proto": "538d0296fad214598a939fd1d8405737048356b1028b66716e0a211f7a402eeb",
+    "contracts/proto/pythia_api/v1/worker.proto": "0432466b62d8249cfde3aa834403b2ed0073287ec8c3bc52ee94d81938e85da9"
+  },
+  "descriptors": {
+    "pythia_api/v1/launch.proto": "f4ecb1ba6e423a6712941ae26031b4563c143633b64e04a19c3ea3c6133d9a69",
+    "pythia_api/v1/platform.proto": "6240410f50e928a6e34f7dce1b8bfc287c4d390fb9541a2289936373903a2041",
+    "pythia_api/v1/worker.proto": "4ff374d13be5370c172298964ed788bf2038bac03bb94e163d97323d4f0ad49d"
+  },
+  "wire": {
+    "health-mixed.json": "5605ae4e710303c4245150c4c0e26ce57eba298b4a70c1a6087eef74ebd6073e",
+    "runtime-events.json": "33ede01a46426ae1d758e7f138a13394a284f082606c22ff3077aae4884bd501"
+  }
+}
