@@ -1,0 +1,11 @@
+{
+  "resources": {
+    "contracts/fixtures/market-reads.json": "10634e9a19d715bcd87444ff988248f72d852d5b320442f6a221a89a49c20839",
+    "contracts/proto/pythia_api/v1/market.proto": "7a78389199914e9b99fa34530d99cf54fcb59bbd578b63ca7f15643438ec125a"
+  },
+  "descriptors": {
+    "pythia_api/v1/market.proto": "968cb01daae9730a4c3424fe29e80fc3a499ae44476ff16a5b56a8f60507f2fe"
+  },
+  "wire": "577f04e57b68d7b24cfec4bc3b0c4054ff4c4225f5dbab4b29761f254fde2f2c",
+  "legacy_package": "d8db6455ff1fa75fb0f3523ffe0e700c88a8e8ba774a2bd293d4c65672c2c925"
+}

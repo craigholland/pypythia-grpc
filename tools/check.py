@@ -1,6 +1,5 @@
 """Check reproducible wheel bytes and isolated consumer installations."""
 
-import json
 import os
 import sys
 from hashlib import sha256
@@ -10,22 +9,22 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from tools.build import ROOT, build
+from tools.build import ROOT, build, inventory
 
-NAME = "pypythia_grpc-1.0.0-py3-none-any.whl"
+NAME = "pypythia_grpc-1.1.0-py3-none-any.whl"
 
 
 def verify(wheel: Path, digest: str) -> None:
     """Reject version, hash and file-set drift before installation."""
     if wheel.name != NAME or sha256(wheel.read_bytes()).hexdigest() != digest:
         raise ValueError("Wheel name or SHA-256 mismatch")
-    baseline = json.loads((ROOT / "tests/baseline.json").read_bytes())
+    baseline = inventory()
     expected = {"pythia_api/__init__.py", "pythia_api/v1/__init__.py"}
     expected.update("pythia_api/" + path for path in baseline["resources"])
     for schema in baseline["descriptors"]:
         for suffix in ("_pb2.py", "_pb2.pyi", "_pb2_grpc.py"):
             expected.add(schema.removesuffix(".proto") + suffix)
-    expected.update("pypythia_grpc-1.0.0.dist-info/" + n for n in ("WHEEL", "METADATA", "RECORD"))
+    expected.update("pypythia_grpc-1.1.0.dist-info/" + n for n in ("WHEEL", "METADATA", "RECORD"))
     with ZipFile(wheel) as archive:
         actual = [i.filename for i in archive.infolist() if not i.is_dir()]
         if sorted(actual) != sorted(expected) or archive.testzip() is not None:
@@ -56,9 +55,10 @@ def consume(directory: Path, wheel: Path, rpc: bool, offline: bool) -> None:
     package = str(wheel) + ("[grpc]" if rpc else "")
     run(["uv", "pip", "install", "--python", python, package], env=env, cwd=directory, check=True)
     run(["uv", "pip", "check", "--python", python], env=env, cwd=directory, check=True)
-    for name in ("baseline.json", "consumer.py"):
+    for name in ("baseline.json", "market.json", "consumer.py", "market_consumer.py"):
         copyfile(ROOT / "tests" / name, directory / name)
-    run([python, "-I", "-B", "consumer.py", "grpc" if rpc else "worker"], cwd=directory, check=True)
+    for suite in ("consumer.py", "market_consumer.py"):
+        run([python, "-I", "-B", suite, "grpc" if rpc else "worker"], cwd=directory, check=True)
 
 
 def main() -> None:
