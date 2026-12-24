@@ -565,7 +565,8 @@
           "policyRevision": "development-1"
         }
       },
-      "status": "FAILED_PRECONDITION"
+      "status": "FAILED_PRECONDITION",
+      "after": "page1"
     },
     "stalePolicy": {
       "request": {
@@ -578,7 +579,8 @@
           "policyRevision": "retired"
         }
       },
-      "status": "FAILED_PRECONDITION"
+      "status": "FAILED_PRECONDITION",
+      "after": "page1"
     },
     "invalidBounds": {
       "request": {
@@ -592,6 +594,33 @@
         }
       },
       "status": "INVALID_ARGUMENT"
+    },
+    "protectedUnknown": {
+      "request": {
+        "page": {"requestId": "protectedUnknown", "limit": 32},
+        "query": {
+          "key": {"version": "unknown", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664500000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1"
+        }
+      },
+      "status": "PERMISSION_DENIED"
+    },
+    "conflictingRetry": {
+      "request": {
+        "page": {"requestId": "first", "limit": 31},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1"
+        }
+      },
+      "status": "FAILED_PRECONDITION",
+      "after": "first"
     }
   }
 }

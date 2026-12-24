@@ -33,7 +33,7 @@ def position(cursor):
     return cursor.available_utc_us, cursor.source_sequence
 
 
-def request_error(request):
+def request_error(request, issued=None):
     # A small contract oracle for this one synthetic snapshot, with no storage or pricing.
     page, query = request.page, request.query
     clocks = query.timeframes
@@ -57,25 +57,30 @@ def request_error(request):
         or not set(clocks) <= set(SIX)
     ):
         return "INVALID_ARGUMENT"
-    first, reply = read("page1")
-    if page.continuation and (
-        page.continuation != reply.page.next
-        or page.request_id != first.page.request_id
-        or page.limit != first.page.limit
-        or query != first.query
-    ):
-        return "FAILED_PRECONDITION"
+    # The fixture has one permitted interval for every version. Resolve scope first,
+    # even for an unknown key or a conflicting retry.
     catalog = ParseDict(CASES["catalog"]["response"], pb.DatasetPage())
-    if query.policy_revision != catalog.page.policy_revision:
-        return "FAILED_PRECONDITION"
     entry = catalog.entries[0]
-    if query.key != entry.key:
-        return "NOT_FOUND"
     if (
         bounds.start_utc_us < entry.development.start_utc_us
         or bounds.end_utc_us > entry.development.end_utc_us
     ):
         return "PERMISSION_DENIED"
+    if query.policy_revision != catalog.page.policy_revision:
+        return "FAILED_PRECONDITION"
+    if issued:
+        first, reply = issued
+        if (
+            page.request_id != first.page.request_id
+            or page.limit != first.page.limit
+            or query != first.query
+            or (page.continuation and page.continuation != reply.page.next)
+        ):
+            return "FAILED_PRECONDITION"
+    elif page.continuation:
+        return "FAILED_PRECONDITION"
+    if query.key != entry.key:
+        return "NOT_FOUND"
     return None
 
 
@@ -118,7 +123,8 @@ class MarketContracts(unittest.TestCase):
         for name in CASES["reads"]:
             with self.subTest(name=name):
                 request, page = read(name)
-                self.assertIsNone(request_error(request))
+                prior = read("page1") if request.page.continuation else None
+                self.assertIsNone(request_error(request, prior))
                 self.assertEqual(page.query, request.query)
                 self.assertEqual(page.page.request, request.page)
                 self.assertEqual(page.page.policy_revision, request.query.policy_revision)
@@ -207,9 +213,9 @@ class MarketContracts(unittest.TestCase):
                 for field in names[:-1]:
                     obj = getattr(obj, field)
                 setattr(obj, names[-1], value)
-                self.assertEqual(request_error(changed), "FAILED_PRECONDITION")
+                self.assertEqual(request_error(changed, read("page1")), "FAILED_PRECONDITION")
         request.query.timeframes.append(pb.HOUR_1)
-        self.assertEqual(request_error(request), "FAILED_PRECONDITION")
+        self.assertEqual(request_error(request, read("page1")), "FAILED_PRECONDITION")
 
     def test_bad_shapes_and_explicit_zero(self):
         for limit in (0, 257):
@@ -249,6 +255,7 @@ class MarketRpc(unittest.TestCase):
         catalog = pair(CASES["catalog"], pb.ListDatasetsRequest, pb.DatasetPage)
         quality = pair(CASES["quality"], pb.InspectQualityRequest, pb.QualityPage)
         successes = [read(name) for name in CASES["reads"]]
+        issued = {}
 
         class FixtureService(api.MarketDataServicer):
             def ListDatasets(self, request, context):
@@ -262,7 +269,7 @@ class MarketRpc(unittest.TestCase):
                 context.abort(grpc.StatusCode.PERMISSION_DENIED, "")
 
             def ReadBars(self, request, context):
-                if error := request_error(request):
+                if error := request_error(request, issued.get(request.page.request_id)):
                     context.abort(grpc.StatusCode[error], "")
                 if request.page.request_id == "cancel":
                     context.add_callback(cancelled.set)
@@ -271,6 +278,7 @@ class MarketRpc(unittest.TestCase):
                     context.abort(grpc.StatusCode.CANCELLED, "")
                 for sample, response in successes:
                     if sample == request:
+                        issued.setdefault(request.page.request_id, (sample, response))
                         return response
                 context.abort(grpc.StatusCode.INVALID_ARGUMENT, "")
 
@@ -294,11 +302,21 @@ class MarketRpc(unittest.TestCase):
             request, response = read(name)
             self.assertEqual(self.stub.ReadBars(request, timeout=5), response)
 
+    def test_token_requires_a_preceding_snapshot(self):
+        import grpc
+
+        with self.assertRaises(grpc.RpcError) as raised:
+            self.stub.ReadBars(read("page2")[0], timeout=5)
+        self.assertEqual(raised.exception.code(), grpc.StatusCode.FAILED_PRECONDITION)
+
     def test_status_only_errors(self):
         import grpc
 
         for name, case in CASES["errors"].items():
             with self.subTest(name=name):
+                if "after" in case:
+                    prior, reply = read(case["after"])
+                    self.assertEqual(self.stub.ReadBars(prior, timeout=5), reply)
                 request = ParseDict(case["request"], pb.ReadBarsRequest())
                 with self.assertRaises(grpc.RpcError) as raised:
                     self.stub.ReadBars(request, timeout=5)

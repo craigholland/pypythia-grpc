@@ -122,13 +122,16 @@ dataset version always identifies immutable content.
 
 Failures have no response body. A denial carries no prices, coverage,
 counts, suggested ranges, tokens or other hints in details or metadata.
-Never disclose whether forbidden data exists. An authorized empty series
+Determine permitted scope before resolving a version or reporting a retry
+conflict. Unknown and known versions must produce the same denial outside
+that scope. An authorized empty series
 is a successful response.
 
 ## Synthetic vectors
 
 [market-reads.json](../contracts/fixtures/market-reads.json) pairs each
-request with its expected response or status. The first three positions
+request with its expected response or status. In error cases, run the named
+`after` read successfully before sending the conflicting input. The first three positions
 share one second, beginning at sequence 2⁵³. The second changes prices
 and the third repeats it exactly. All six clocks start together on
 Sunday 2024-01-07 at 22:00 UTC. The first five-minute bar finalizes one
