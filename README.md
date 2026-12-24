@@ -1,9 +1,16 @@
 # pypythia-grpc
 
-PyPythia 1.0.0 contracts ship as `pypythia_grpc-1.0.0-py3-none-any.whl`.
-The wheel provides the existing `pythia_api.v1` Python import paths, three
-protobuf schemas and two synthetic fixtures. It contains no application
-runtime. The wire packages remain `pythia.v1` and `pythia.worker.v1`.
+The 1.1.0 release candidate builds `pypythia_grpc-1.1.0-py3-none-any.whl`.
+The wheel provides `pythia_api.v1` Python bindings, four protobuf schemas
+and three synthetic fixtures. It contains no application runtime. The wire
+packages remain `pythia.v1` and `pythia.worker.v1`.
+
+The [market read contract](docs/market.md) adds a separate `MarketData`
+service. It lists authorized versions, keeps quality inspection separate
+and requests synchronized bars for up to six clocks in one window.
+RPC consumers can import `from pythia_api.v1 import market_pb2_grpc`.
+Install only the approved 1.0.0 release in existing applications until
+the Owner publishes 1.1.0 and its verified digest.
 
 ## Verify a build
 
@@ -29,6 +36,10 @@ environments exercise a worker, a loopback RPC consumer and an offline RPC
 reinstall. The tests run outside the checkout with isolated Python imports.
 They verify installed resource bytes, complete serialized descriptors,
 deterministic fixture decoding, optional presence and integers above 2⁵³.
+The market tests exercise all three RPCs on loopback with synthetic replies,
+including a repeated step, continuation conflicts, cancellation and
+status-only denials. These tests cover the contract. Authorization, storage
+and replay calculations belong to the consuming application.
 
 ## Install a verified artifact
 
@@ -93,6 +104,19 @@ Only the changes to the five files under `contracts/` were replayed, with
 their original authors and dates. Each filtered commit names its source
 commit. No application parents are required. Use `git log --reverse --name-status -- contracts`
 to inspect this history.
+
+The original inputs remain unchanged. `tests/market.json` records the
+additional resource and descriptor hashes. For its wire digest, serialize
+each request then its response deterministically, prefix each with its
+four-byte big-endian length and hash the concatenation with SHA-256.
+Process catalog and quality first, then reads and error requests in
+lexicographic case order within each group. Errors have no response.
+The `legacy_package` fingerprint covers all 16 regular files under
+`pythia_api/` from the released 1.0.0 wheel at
+`1493f3543ddb2a341a151f4e0e86f2fa0c851833` (wheel SHA-256
+`ccc2f455d2b70086c874600e53506d883fc5ed9e26ed0b0fb0e0536608de463e`).
+In sorted path order hash the UTF-8 archive path, one zero byte and the
+binary SHA-256 of the file contents into one SHA-256 digest.
 
 `tests/baseline.json` records the original SHA-256 fingerprints. To audit
 them independently, generate the tagged application's Python bindings with

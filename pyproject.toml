@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "pypythia-grpc"
-version = "1.0.0"
+version = "1.1.0"
 description = "PyPythia v1 schemas, synthetic fixtures and Python bindings"
 requires-python = ">=3.15,<3.16"
 dependencies = ["protobuf>=7.35.1,<8"]

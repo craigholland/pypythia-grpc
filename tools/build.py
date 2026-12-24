@@ -1,4 +1,4 @@
-"""Stage and compile a wheel from the five audited v1 inputs."""
+"""Stage and compile a wheel from the unchanged v1 inputs and reviewed additions."""
 
 import json
 import os
@@ -12,9 +12,20 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def inventory() -> dict[str, dict[str, str]]:
+    """Keep the original fingerprints immutable and disallow replacing them with additions."""
+    baseline = json.loads((ROOT / "tests/baseline.json").read_bytes())
+    additions = json.loads((ROOT / "tests/market.json").read_bytes())
+    for group in ("resources", "descriptors"):
+        if baseline[group].keys() & additions[group].keys():
+            raise ValueError("Additions cannot replace existing contracts")
+        baseline[group].update(additions[group])
+    return {kind: baseline[kind] for kind in ("resources", "descriptors")}
+
+
 def stage(folder: Path) -> None:
     """Copy only approved resources and generate modules in a fresh directory."""
-    expected = json.loads((ROOT / "tests/baseline.json").read_bytes())["resources"]
+    expected = inventory()["resources"]
     sources = {
         p.relative_to(ROOT).as_posix() for p in (ROOT / "contracts").rglob("*") if p.is_file()
     }
