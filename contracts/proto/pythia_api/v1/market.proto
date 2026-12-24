@@ -1,0 +1,176 @@
+syntax = "proto3";
+
+package pythia.v1;
+
+// Optional backend capability "market_snapshot_v1" in Health.features.
+// Authenticate and bind x-pythia-launch on every page. See docs/market.md.
+// Errors use gRPC status only. A denial never carries data or derived hints.
+service MarketData {
+  rpc ListDatasets(ListDatasetsRequest) returns (DatasetPage);
+  rpc InspectQuality(InspectQualityRequest) returns (QualityPage);
+  rpc ReadBars(ReadBarsRequest) returns (BarPage);
+}
+
+// One globally unique ID per logical read. Keep it through retries and pages.
+// The first request omits continuation. Repeat all inputs on subsequent pages.
+message MarketPageRequest {
+  string request_id = 1;
+  uint32 limit = 2;  // 1..256 entries per series or 1..256 catalog/quality rows.
+  bytes continuation = 3;  // Opaque, at most 256 bytes.
+}
+
+message MarketPage {
+  MarketPageRequest request = 1;  // Exact echo, including the incoming token.
+  string snapshot_id = 2;
+  string policy_revision = 3;
+  bytes next = 4;  // Empty only on the last page.
+}
+
+message DatasetKey {
+  string version = 1;  // Explicit immutable version. No active-version alias.
+  string instrument = 2;  // Six uppercase ASCII letters, e.g. EURUSD.
+}
+
+message MarketRange {
+  optional int64 start_utc_us = 1;  // Inclusive Unix microseconds.
+  optional int64 end_utc_us = 2;  // Exclusive Unix microseconds.
+}
+
+// Inclusive lexicographic position within one DatasetKey. Both values required.
+message MarketCursor {
+  optional int64 available_utc_us = 1;
+  optional uint64 source_sequence = 2;
+}
+
+message ListDatasetsRequest {
+  MarketPageRequest page = 1;
+}
+
+message DatasetEntry {
+  DatasetKey key = 1;
+  MarketRange development = 2;  // One contiguous permitted range per entry.
+  optional uint32 price_scale = 3;  // Decimal places, fixed for the version.
+  string calendar_id = 4;  // Includes the time-zone rules revision.
+  string availability_rule = 5;
+}
+
+message DatasetPage {
+  MarketPage page = 1;
+  repeated DatasetEntry entries = 2;
+}
+
+// Separate price-free inspection. These totals must never drive replay.
+message InspectQualityRequest {
+  MarketPageRequest page = 1;
+  DatasetKey key = 2;
+  string policy_revision = 3;
+  MarketRange range = 4;
+}
+
+message MonthlyQuality {
+  enum Disposition {
+    DISPOSITION_UNSPECIFIED = 0;
+    IMPORTED = 1;
+    APPROVED_EXCLUSION = 2;
+    MISSING = 3;
+  }
+  MarketRange range = 1;  // Authorized portion of a source month.
+  Disposition disposition = 2;
+  uint64 rows = 3;
+  uint64 repeated_timestamps = 4;  // Rows beyond the first at each timestamp.
+  uint64 identical_duplicates = 5;
+  uint64 timestamp_reversals = 6;
+  uint64 unexplained_gaps = 7;
+  uint64 outside_session = 8;
+  bool volume_available = 9;
+  uint64 tied_groups = 10;
+  uint64 differing_price_groups = 11;
+  uint64 scheduled_closures = 12;
+}
+
+message QualityPage {
+  MarketPage page = 1;
+  DatasetKey key = 2;
+  MarketRange range = 3;
+  repeated MonthlyQuality months = 4;
+}
+
+enum MarketTimeframe {
+  MARKET_TIMEFRAME_UNSPECIFIED = 0;
+  WEEK_1 = 1;
+  DAY_1 = 2;
+  HOUR_4 = 3;
+  HOUR_1 = 4;
+  MINUTE_15 = 5;
+  MINUTE_5 = 6;
+}
+
+message BarQuery {
+  DatasetKey key = 1;
+  repeated MarketTimeframe timeframes = 2;  // Ordered, 1..6 distinct clocks.
+  MarketRange range = 3;
+  MarketCursor cursor = 4;
+  string policy_revision = 5;
+  bool advance_one_quote = 6;  // Only an explicit step may move past cursor.
+}
+
+message ReadBarsRequest {
+  MarketPageRequest page = 1;
+  BarQuery query = 2;
+}
+
+// All four scaled integers are required, including a zero spread.
+message MarketOhlc {
+  optional sint64 open = 1;
+  optional sint64 high = 2;
+  optional sint64 low = 3;
+  optional sint64 close = 4;
+}
+
+message MarketBar {
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    DEVELOPING = 1;
+    FINAL = 2;
+  }
+  MarketRange interval = 1;  // Full calendar interval, even while developing.
+  MarketCursor available = 2;  // When this particular view first became visible.
+  Status status = 3;
+  MarketOhlc bid = 4;
+  MarketOhlc ask = 5;
+  MarketOhlc spread = 6;  // OHLC of per-quote ask minus bid.
+  uint64 quote_count = 7;  // Includes exact duplicates.
+}
+
+message MarketGap {
+  enum Reason {
+    REASON_UNSPECIFIED = 0;
+    SESSION_CLOSED = 1;
+    NO_OBSERVATIONS = 2;
+    APPROVED_EXCLUSION = 3;
+  }
+  MarketRange range = 1;  // Only the portion known at the replay cursor.
+  MarketCursor known_at = 2;
+  Reason reason = 3;
+}
+
+message BarSeries {
+  enum Coverage {
+    COVERAGE_UNSPECIFIED = 0;
+    EMPTY = 1;
+    OBSERVED = 2;
+    PARTIAL = 3;
+  }
+  MarketTimeframe timeframe = 1;
+  Coverage coverage = 2;  // Cursor-visible coverage across this query.
+  repeated MarketBar bars = 3;
+  repeated MarketGap gaps = 4;
+}
+
+message BarPage {
+  MarketPage page = 1;
+  BarQuery query = 2;  // Exact echo shared by every series.
+  optional uint32 price_scale = 3;
+  repeated BarSeries series = 4;  // Exactly one per requested clock in request order.
+  MarketCursor cursor = 5;  // Effective position, identical across all pages.
+}

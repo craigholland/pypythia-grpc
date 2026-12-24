@@ -1,0 +1,626 @@
+{
+  "catalog": {
+    "request": {"page": {"requestId": "catalog", "limit": 32}},
+    "response": {
+      "page": {
+        "request": {"requestId": "catalog", "limit": 32},
+        "snapshotId": "snapshot-catalog",
+        "policyRevision": "development-1"
+      },
+      "entries": [
+        {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "development": {"startUtcUs": "1704664800000000", "endUtcUs": "1705096800000000"},
+          "priceScale": 5,
+          "calendarId": "fx-new-york-1700-v1/2026f",
+          "availabilityRule": "histdata-recorded-time-v1"
+        }
+      ]
+    }
+  },
+  "quality": {
+    "request": {
+      "page": {"requestId": "quality", "limit": 32},
+      "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+      "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704666000000000"},
+      "policyRevision": "development-1"
+    },
+    "response": {
+      "page": {
+        "request": {"requestId": "quality", "limit": 32},
+        "snapshotId": "snapshot-quality",
+        "policyRevision": "development-1"
+      },
+      "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+      "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704666000000000"},
+      "months": [
+        {
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704666000000000"},
+          "disposition": "IMPORTED",
+          "rows": "5",
+          "repeatedTimestamps": "2",
+          "identicalDuplicates": "1",
+          "unexplainedGaps": "1",
+          "tiedGroups": "1",
+          "differingPriceGroups": "1"
+        }
+      ]
+    }
+  },
+  "reads": {
+    "first": {
+      "request": {
+        "page": {"requestId": "first", "limit": 32},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1"
+        }
+      },
+      "response": {
+        "page": {
+          "request": {"requestId": "first", "limit": 32},
+          "snapshotId": "snapshot-first",
+          "policyRevision": "development-1"
+        },
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1"
+        },
+        "priceScale": 5,
+        "series": [
+          {
+            "timeframe": "MINUTE_5",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100000", "low": "100000", "close": "100000"},
+                "ask": {"open": "100002", "high": "100002", "low": "100002", "close": "100002"},
+                "spread": {"open": "2", "high": "2", "low": "2", "close": "2"},
+                "quoteCount": "1"
+              }
+            ]
+          }
+        ],
+        "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"}
+      }
+    },
+    "step": {
+      "request": {
+        "page": {"requestId": "step", "limit": 32},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1",
+          "advanceOneQuote": true
+        }
+      },
+      "response": {
+        "page": {"request": {"requestId": "step", "limit": 32}, "snapshotId": "snapshot-step", "policyRevision": "development-1"},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1",
+          "advanceOneQuote": true
+        },
+        "priceScale": 5,
+        "series": [
+          {
+            "timeframe": "MINUTE_5",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740993"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "2"
+              }
+            ]
+          }
+        ],
+        "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740993"}
+      }
+    },
+    "duplicate": {
+      "request": {
+        "page": {"requestId": "duplicate", "limit": 32},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740993"},
+          "policyRevision": "development-1",
+          "advanceOneQuote": true
+        }
+      },
+      "response": {
+        "page": {
+          "request": {"requestId": "duplicate", "limit": 32},
+          "snapshotId": "snapshot-duplicate",
+          "policyRevision": "development-1"
+        },
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740993"},
+          "policyRevision": "development-1",
+          "advanceOneQuote": true
+        },
+        "priceScale": 5,
+        "series": [
+          {
+            "timeframe": "MINUTE_5",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              }
+            ]
+          }
+        ],
+        "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"}
+      }
+    },
+    "six": {
+      "request": {
+        "page": {"requestId": "six", "limit": 32},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["WEEK_1", "DAY_1", "HOUR_4", "HOUR_1", "MINUTE_15", "MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1705096800000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+          "policyRevision": "development-1"
+        }
+      },
+      "response": {
+        "page": {"request": {"requestId": "six", "limit": 32}, "snapshotId": "snapshot-six", "policyRevision": "development-1"},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["WEEK_1", "DAY_1", "HOUR_4", "HOUR_1", "MINUTE_15", "MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1705096800000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+          "policyRevision": "development-1"
+        },
+        "priceScale": 5,
+        "series": [
+          {
+            "timeframe": "WEEK_1",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1705096800000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              }
+            ]
+          },
+          {
+            "timeframe": "DAY_1",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704751200000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              }
+            ]
+          },
+          {
+            "timeframe": "HOUR_4",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704679200000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              }
+            ]
+          },
+          {
+            "timeframe": "HOUR_1",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704668400000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              }
+            ]
+          },
+          {
+            "timeframe": "MINUTE_15",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665700000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              }
+            ]
+          },
+          {
+            "timeframe": "MINUTE_5",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              }
+            ]
+          }
+        ],
+        "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"}
+      }
+    },
+    "delayed": {
+      "request": {
+        "page": {"requestId": "delayed", "limit": 32},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704665100000000", "sourceSequence": "9007199254740995"},
+          "policyRevision": "development-1"
+        }
+      },
+      "response": {
+        "page": {
+          "request": {"requestId": "delayed", "limit": 32},
+          "snapshotId": "snapshot-delayed",
+          "policyRevision": "development-1"
+        },
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704665100000000", "sourceSequence": "9007199254740995"},
+          "policyRevision": "development-1"
+        },
+        "priceScale": 5,
+        "series": [
+          {
+            "timeframe": "MINUTE_5",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+                "available": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740994"},
+                "status": "DEVELOPING",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              }
+            ]
+          }
+        ],
+        "cursor": {"availableUtcUs": "1704665100000000", "sourceSequence": "9007199254740995"}
+      }
+    },
+    "final": {
+      "request": {
+        "page": {"requestId": "final", "limit": 32},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704665100000001", "sourceSequence": "0"},
+          "policyRevision": "development-1"
+        }
+      },
+      "response": {
+        "page": {
+          "request": {"requestId": "final", "limit": 32},
+          "snapshotId": "snapshot-final",
+          "policyRevision": "development-1"
+        },
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704665100000001", "sourceSequence": "0"},
+          "policyRevision": "development-1"
+        },
+        "priceScale": 5,
+        "series": [
+          {
+            "timeframe": "MINUTE_5",
+            "coverage": "OBSERVED",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+                "available": {"availableUtcUs": "1704665100000001", "sourceSequence": "0"},
+                "status": "FINAL",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              }
+            ]
+          }
+        ],
+        "cursor": {"availableUtcUs": "1704665100000001", "sourceSequence": "0"}
+      }
+    },
+    "empty": {
+      "request": {
+        "page": {"requestId": "empty", "limit": 32},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704665400000000", "endUtcUs": "1704665700000000"},
+          "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"},
+          "policyRevision": "development-1"
+        }
+      },
+      "response": {
+        "page": {
+          "request": {"requestId": "empty", "limit": 32},
+          "snapshotId": "snapshot-empty",
+          "policyRevision": "development-1"
+        },
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704665400000000", "endUtcUs": "1704665700000000"},
+          "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"},
+          "policyRevision": "development-1"
+        },
+        "priceScale": 5,
+        "series": [
+          {
+            "timeframe": "MINUTE_5",
+            "coverage": "EMPTY",
+            "gaps": [
+              {
+                "range": {"startUtcUs": "1704665400000000", "endUtcUs": "1704665700000000"},
+                "knownAt": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"},
+                "reason": "NO_OBSERVATIONS"
+              }
+            ]
+          }
+        ],
+        "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"}
+      }
+    },
+    "page1": {
+      "request": {
+        "page": {"requestId": "paged", "limit": 2},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665700000000"},
+          "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"},
+          "policyRevision": "development-1"
+        }
+      },
+      "response": {
+        "page": {
+          "request": {"requestId": "paged", "limit": 2},
+          "snapshotId": "snapshot-paged",
+          "policyRevision": "development-1",
+          "next": "cGFnZS0y"
+        },
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665700000000"},
+          "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"},
+          "policyRevision": "development-1"
+        },
+        "priceScale": 5,
+        "series": [
+          {
+            "timeframe": "MINUTE_5",
+            "coverage": "PARTIAL",
+            "bars": [
+              {
+                "interval": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+                "available": {"availableUtcUs": "1704665100000001", "sourceSequence": "0"},
+                "status": "FINAL",
+                "bid": {"open": "100000", "high": "100010", "low": "100000", "close": "100010"},
+                "ask": {"open": "100002", "high": "100011", "low": "100002", "close": "100011"},
+                "spread": {"open": "2", "high": "2", "low": "1", "close": "1"},
+                "quoteCount": "3"
+              },
+              {
+                "interval": {"startUtcUs": "1704665100000000", "endUtcUs": "1704665400000000"},
+                "available": {"availableUtcUs": "1704665400000000", "sourceSequence": "0"},
+                "status": "FINAL",
+                "bid": {"open": "100010", "high": "100010", "low": "100010", "close": "100010"},
+                "ask": {"open": "100010", "high": "100010", "low": "100010", "close": "100010"},
+                "spread": {"open": "0", "high": "0", "low": "0", "close": "0"},
+                "quoteCount": "1"
+              }
+            ]
+          }
+        ],
+        "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"}
+      }
+    },
+    "page2": {
+      "request": {
+        "page": {"requestId": "paged", "limit": 2, "continuation": "cGFnZS0y"},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665700000000"},
+          "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"},
+          "policyRevision": "development-1"
+        }
+      },
+      "response": {
+        "page": {
+          "request": {"requestId": "paged", "limit": 2, "continuation": "cGFnZS0y"},
+          "snapshotId": "snapshot-paged",
+          "policyRevision": "development-1"
+        },
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665700000000"},
+          "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"},
+          "policyRevision": "development-1"
+        },
+        "priceScale": 5,
+        "series": [
+          {
+            "timeframe": "MINUTE_5",
+            "coverage": "PARTIAL",
+            "gaps": [
+              {
+                "range": {"startUtcUs": "1704665400000000", "endUtcUs": "1704665700000000"},
+                "knownAt": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"},
+                "reason": "NO_OBSERVATIONS"
+              }
+            ]
+          }
+        ],
+        "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"}
+      }
+    }
+  },
+  "errors": {
+    "unknownVersion": {
+      "request": {
+        "page": {"requestId": "unknownVersion", "limit": 32},
+        "query": {
+          "key": {"version": "unknown", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1"
+        }
+      },
+      "status": "NOT_FOUND"
+    },
+    "protected": {
+      "request": {
+        "page": {"requestId": "protected", "limit": 32},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664500000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1"
+        }
+      },
+      "status": "PERMISSION_DENIED"
+    },
+    "changedCursor": {
+      "request": {
+        "page": {"requestId": "paged", "limit": 2, "continuation": "cGFnZS0y"},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665700000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740993"},
+          "policyRevision": "development-1"
+        }
+      },
+      "status": "FAILED_PRECONDITION",
+      "after": "page1"
+    },
+    "stalePolicy": {
+      "request": {
+        "page": {"requestId": "paged", "limit": 2, "continuation": "cGFnZS0y"},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665700000000"},
+          "cursor": {"availableUtcUs": "1704665700000000", "sourceSequence": "9007199254740996"},
+          "policyRevision": "retired"
+        }
+      },
+      "status": "FAILED_PRECONDITION",
+      "after": "page1"
+    },
+    "invalidBounds": {
+      "request": {
+        "page": {"requestId": "invalidBounds", "limit": 32},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704664800000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1"
+        }
+      },
+      "status": "INVALID_ARGUMENT"
+    },
+    "protectedUnknown": {
+      "request": {
+        "page": {"requestId": "protectedUnknown", "limit": 32},
+        "query": {
+          "key": {"version": "unknown", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664500000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1"
+        }
+      },
+      "status": "PERMISSION_DENIED"
+    },
+    "conflictingRetry": {
+      "request": {
+        "page": {"requestId": "first", "limit": 31},
+        "query": {
+          "key": {"version": "synthetic-v1", "instrument": "EURUSD"},
+          "timeframes": ["MINUTE_5"],
+          "range": {"startUtcUs": "1704664800000000", "endUtcUs": "1704665100000000"},
+          "cursor": {"availableUtcUs": "1704664801000000", "sourceSequence": "9007199254740992"},
+          "policyRevision": "development-1"
+        }
+      },
+      "status": "FAILED_PRECONDITION",
+      "after": "first"
+    }
+  }
+}

@@ -11,15 +11,16 @@ from unittest.mock import Mock
 
 from google.protobuf.json_format import Parse
 
-from pythia_api.v1 import launch_pb2, platform_pb2, worker_pb2
+from pythia_api.v1 import launch_pb2, market_pb2, platform_pb2, worker_pb2
 
 BASELINE = json.loads(Path("baseline.json").read_bytes())
+MARKET = json.loads(Path("market.json").read_bytes())
 RPC = sys.argv.pop() == "grpc"
 
 
 class InstalledContracts(unittest.TestCase):
     def test_distribution(self):
-        self.assertEqual(metadata.version("pypythia-grpc"), "1.0.0")
+        self.assertEqual(metadata.version("pypythia-grpc"), "1.1.0")
         self.assertEqual(metadata.metadata("pypythia-grpc").get_all("Provides-Extra"), ["grpc"])
         requirements = metadata.requires("pypythia-grpc")
         self.assertIn("grpcio==1.86.1 ; extra == 'grpc'", requirements)
@@ -29,7 +30,7 @@ class InstalledContracts(unittest.TestCase):
 
     def test_resource_extraction(self):
         package = resources.files("pythia_api")
-        for name, digest in BASELINE["resources"].items():
+        for name, digest in (BASELINE["resources"] | MARKET["resources"]).items():
             data = package.joinpath(name).read_bytes()
             self.assertEqual(sha256(data).hexdigest(), digest)
             target = Path(name)
@@ -42,6 +43,22 @@ class InstalledContracts(unittest.TestCase):
             descriptor = module.DESCRIPTOR
             actual[descriptor.name] = sha256(descriptor.serialized_pb).hexdigest()
         self.assertEqual(actual, BASELINE["descriptors"])
+        new = market_pb2.DESCRIPTOR
+        self.assertEqual({new.name: sha256(new.serialized_pb).hexdigest()}, MARKET["descriptors"])
+
+    def test_legacy_package_unchanged(self):
+        # Recreate the 1.0.0 package fingerprint using only installed files.
+        paths = {"pythia_api/__init__.py", "pythia_api/v1/__init__.py"}
+        paths.update("pythia_api/" + name for name in BASELINE["resources"])
+        for schema in BASELINE["descriptors"]:
+            for suffix in ("_pb2.py", "_pb2.pyi", "_pb2_grpc.py"):
+                paths.add(schema.removesuffix(".proto") + suffix)
+        digest = sha256()
+        package = metadata.distribution("pypythia-grpc")
+        for name in sorted(paths):
+            data = package.locate_file(name).read_bytes()
+            digest.update(name.encode() + b"\0" + sha256(data).digest())
+        self.assertEqual(digest.hexdigest(), MARKET["legacy_package"])
 
     def test_fixtures(self):
         fixtures = resources.files("pythia_api").joinpath("contracts", "fixtures")
